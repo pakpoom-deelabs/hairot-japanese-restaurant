@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hairot — ร้านอาหารญี่ปุ่น</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --red: #E8362A;
+  --red-dark: #c42d22;
+  --orange: #FF7D3C;
+  --cream: #FFF8F3;
+  --navy: #0D1B2A;
+  --gold: #F5A623;
+  --white: #FFFFFF;
+  --text-dark: #1A1A1A;
+  --text-mid: #666;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', 'Noto Sans Thai', sans-serif; background: var(--white); color: var(--text-dark); overflow-x: hidden; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 64px;
+  background: rgba(255,255,255,0.96); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  transition: box-shadow 0.3s;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700; color: var(--navy); letter-spacing: 1px;
+  text-decoration: none;
+}
+.logo em { color: var(--red); font-style: normal; }
+.logo-sub { font-size: 12px; font-family: 'Noto Sans Thai', sans-serif; font-weight: 400; color: #999; margin-left: 8px; }
+.nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
+.nav-links a { text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-dark); font-family: 'Noto Sans Thai', sans-serif; transition: color 0.2s; }
+.nav-links a:hover { color: var(--red); }
+.nav-cta { background: var(--red) !important; color: white !important; padding: 10px 22px; border-radius: 4px; font-weight: 600 !important; transition: background 0.2s !important; }
+.nav-cta:hover { background: var(--red-dark) !important; }
+
+/* ── HERO ── */
+.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; padding-top: 73px; }
+.hero-left {
+  background: var(--cream); display: flex; flex-direction: column; justify-content: center;
+  padding: 80px 56px 80px 80px; position: relative; overflow: hidden;
+}
+.hero-left::after {
+  content: '和'; position: absolute; font-size: 420px; color: rgba(232,54,42,0.055);
+  right: -60px; bottom: -100px; line-height: 1; pointer-events: none;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--red); color: white; font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px;
+  border-radius: 2px; width: fit-content; margin-bottom: 32px; font-family: 'Inter', sans-serif;
+}
+.hero-tag-dot { width: 6px; height: 6px; background: white; border-radius: 50%; animation: blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.hero-title {
+  font-family: 'Playfair Display', serif; font-size: clamp(40px, 4.5vw, 68px);
+  line-height: 1.1; color: var(--navy); margin-bottom: 20px;
+}
+.hero-title em { color: var(--red); font-style: italic; }
+.hero-sub {
+  font-family: 'Noto Sans Thai', sans-serif; font-size: 17px; color: var(--text-mid);
+  line-height: 1.8; margin-bottom: 44px; max-width: 400px;
+}
+.hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-red {
+  background: var(--red); color: white; padding: 15px 34px; font-size: 15px;
+  font-weight: 600; border: none; border-radius: 4px; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: all 0.3s;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+.btn-red:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,54,42,0.3); }
+.btn-border {
+  color: var(--navy); padding: 15px 34px; font-size: 15px; font-weight: 600;
+  border: 2px solid var(--navy); border-radius: 4px; cursor: pointer;
+  text-decoration: none; display: inline-block; transition: all 0.3s;
+  font-family: 'Noto Sans Thai', sans-serif;
+}
+.btn-border:hover { background: var(--navy); color: white; }
+.hero-stats { display: flex; gap: 40px; margin-top: 60px; padding-top: 40px; border-top: 1px solid rgba(0,0,0,0.1); }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--red); display: block; }
+.stat-lbl { font-family: 'Noto Sans Thai', sans-serif; font-size: 13px; color: var(--text-mid); }
+
+.hero-right { position: relative; overflow: hidden; }
+.hero-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-badge {
+  position: absolute; bottom: 40px; left: -20px;
+  background: white; border-radius: 10px; padding: 18px 24px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 14px;
+}
+.badge-icon { width: 48px; height: 48px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.badge-txt strong { display: block; font-size: 15px; color: var(--navy); font-weight: 700; }
+.badge-txt span { font-size: 12px; color: var(--text-mid); font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── MARQUEE ── */
+.marquee { background: var(--navy); padding: 15px 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: scroll 22s linear infinite; }
+.m-item { display: inline-flex; align-items: center; gap: 16px; padding: 0 32px; color: rgba(255,255,255,0.85); font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; font-family: 'Inter', sans-serif; }
+.m-dot { width: 4px; height: 4px; background: var(--red); border-radius: 50%; flex-shrink: 0; }
+@keyframes scroll { 0%{transform:translateX(0);} 100%{transform:translateX(-50%);} }
+
+/* ── FEATURES GRID ── */
+.features { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid #ebebeb; }
+.feat { padding: 44px 36px; border-right: 1px solid #ebebeb; transition: background 0.3s; cursor: default; }
+.feat:last-child { border-right: none; }
+.feat:hover { background: var(--cream); }
+.feat-icon { font-size: 30px; margin-bottom: 14px; display: block; }
+.feat-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 8px; font-family: 'Noto Sans Thai', sans-serif; }
+.feat-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── SECTION LABELS ── */
+.label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin-bottom: 14px; font-family: 'Inter', sans-serif; display: block; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 3.2vw, 50px); line-height: 1.15; color: var(--navy); margin-bottom: 20px; }
+.sec-body { font-size: 16px; line-height: 1.8; color: var(--text-mid); font-family: 'Noto Sans Thai', sans-serif; margin-bottom: 14px; }
+
+/* ── ABOUT ── */
+.about { padding: 100px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-imgs { position: relative; height: 560px; }
+.about-main { position: absolute; top: 0; left: 0; width: 74%; height: 80%; object-fit: cover; border-radius: 10px; }
+.about-accent { position: absolute; bottom: 0; right: 0; width: 55%; height: 52%; object-fit: cover; border-radius: 10px; border: 5px solid white; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+.about-badge {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: var(--red); color: white; width: 96px; height: 96px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: 0 12px 36px rgba(232,54,42,0.4); z-index: 10;
+}
+.about-badge .yr { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; line-height: 1; }
+.about-badge .since { font-size: 10px; letter-spacing: 2px; font-family: 'Inter', sans-serif; opacity: 0.85; }
+.highlight-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+.hl { background: var(--cream); padding: 18px 20px; border-radius: 8px; border-left: 3px solid var(--red); }
+.hl strong { display: block; font-size: 14px; color: var(--navy); margin-bottom: 4px; font-family: 'Noto Sans Thai', sans-serif; }
+.hl span { font-size: 12.5px; color: var(--text-mid); font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── MENU ── */
+.menu-sec { padding: 100px 80px; background: var(--cream); }
+.menu-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 52px; }
+.menu-tabs { display: flex; gap: 4px; background: white; padding: 4px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.tab { padding: 9px 20px; border: none; background: transparent; cursor: pointer; font-size: 13.5px; font-weight: 500; color: var(--text-mid); border-radius: 6px; transition: all 0.2s; font-family: 'Noto Sans Thai', sans-serif; }
+.tab.on { background: var(--red); color: white; }
+.menu-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; }
+.card { background: white; border-radius: 12px; overflow: hidden; transition: all 0.3s; cursor: pointer; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+.card.feat { grid-row: span 2; display: flex; flex-direction: column; }
+.card.feat .c-img { height: 380px; }
+.c-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+.c-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.c-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 7px; font-family: 'Inter', sans-serif; }
+.c-name { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--navy); margin-bottom: 7px; }
+.c-desc { font-size: 13px; color: var(--text-mid); line-height: 1.6; margin-bottom: 16px; font-family: 'Noto Sans Thai', sans-serif; flex: 1; }
+.c-foot { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.c-price { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--red); font-weight: 700; }
+.c-price small { font-size: 13px; font-family: 'Inter', sans-serif; color: var(--text-mid); }
+.add-btn { width: 34px; height: 34px; background: var(--navy); color: white; border: none; border-radius: 50%; font-size: 19px; cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; transition: all 0.2s; }
+.add-btn:hover { background: var(--red); transform: scale(1.12); }
+
+/* ── EXPERIENCE PARALLAX ── */
+.exp { position: relative; height: 580px; overflow: hidden; }
+.exp-bg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.exp-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(140deg, rgba(13,27,42,0.88) 0%, rgba(13,27,42,0.45) 100%);
+  display: flex; align-items: center; padding: 0 80px;
+}
+.exp-content { max-width: 580px; }
+.exp-content .label { color: var(--gold); }
+.exp-content .sec-title { color: white; }
+.exp-content .sec-body { color: rgba(255,255,255,0.72); }
+.exp-cards { display: flex; gap: 16px; margin-top: 36px; }
+.ec { background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.18); padding: 20px; border-radius: 10px; flex: 1; transition: background 0.3s; }
+.ec:hover { background: rgba(255,255,255,0.16); }
+.ec-icon { font-size: 22px; margin-bottom: 8px; }
+.ec h4 { font-size: 14px; font-weight: 600; color: white; margin-bottom: 4px; font-family: 'Noto Sans Thai', sans-serif; }
+.ec p { font-size: 12.5px; color: rgba(255,255,255,0.62); font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── GALLERY ── */
+.gallery { padding: 100px 80px; }
+.gallery-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 44px; }
+.view-all { display: inline-flex; align-items: center; gap: 6px; color: var(--red); font-weight: 600; font-size: 14px; text-decoration: none; font-family: 'Noto Sans Thai', sans-serif; transition: gap 0.2s; }
+.view-all:hover { gap: 10px; }
+.gal-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 14px; }
+.gal-img { aspect-ratio: 3/4; object-fit: cover; border-radius: 10px; width: 100%; display: block; transition: all 0.35s; cursor: pointer; }
+.gal-img:hover { transform: scale(1.04); box-shadow: 0 20px 40px rgba(0,0,0,0.14); }
+
+/* ── TESTIMONIALS ── */
+.reviews { background: var(--navy); padding: 100px 80px; }
+.reviews .label { color: var(--gold); }
+.reviews .sec-title { color: white; margin-bottom: 52px; }
+.rev-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.rev-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 30px; transition: all 0.3s; }
+.rev-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+.stars { color: var(--gold); font-size: 16px; letter-spacing: 2px; margin-bottom: 14px; }
+.rev-text { font-size: 14.5px; line-height: 1.75; color: rgba(255,255,255,0.8); margin-bottom: 22px; font-family: 'Noto Sans Thai', sans-serif; }
+.reviewer { display: flex; align-items: center; gap: 12px; }
+.rav { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; }
+.r-name { font-weight: 600; color: white; font-size: 14px; }
+.r-meta { font-size: 12px; color: rgba(255,255,255,0.45); font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── RESERVATION ── */
+.reservation { padding: 100px 80px; background: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.res-card { background: white; border-radius: 18px; padding: 48px; box-shadow: 0 20px 80px rgba(0,0,0,0.08); }
+.res-card-title { font-family: 'Playfair Display', serif; font-size: 28px; color: var(--navy); margin-bottom: 32px; }
+.f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fg { margin-bottom: 18px; }
+.fg label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 7px; font-family: 'Inter', sans-serif; }
+.fg input, .fg select { width: 100%; padding: 13px 15px; border: 1.5px solid #e5e5e5; border-radius: 8px; font-size: 14.5px; color: var(--text-dark); font-family: 'Noto Sans Thai', sans-serif; outline: none; background: white; transition: border-color 0.2s; appearance: none; -webkit-appearance: none; }
+.fg input:focus, .fg select:focus { border-color: var(--red); }
+.btn-book { width: 100%; padding: 17px; background: var(--red); color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: 'Noto Sans Thai', sans-serif; transition: all 0.3s; margin-top: 6px; }
+.btn-book:hover { background: var(--red-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232,54,42,0.3); }
+.res-info { display: flex; flex-direction: column; gap: 28px; padding-top: 12px; }
+.ri { display: flex; gap: 18px; align-items: flex-start; }
+.ri-icon { width: 50px; height: 50px; background: white; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+.ri-txt strong { display: block; font-size: 15px; color: var(--navy); margin-bottom: 4px; font-family: 'Noto Sans Thai', sans-serif; }
+.ri-txt span { font-size: 13.5px; color: var(--text-mid); line-height: 1.65; font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── MAP ── */
+.map-bar { position: relative; height: 280px; overflow: hidden; }
+.map-bar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.map-bar-ov { position: absolute; inset: 0; background: rgba(13,27,42,0.38); display: flex; align-items: center; justify-content: center; }
+.map-pin-lbl { background: white; padding: 14px 32px; border-radius: 40px; display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--navy); font-family: 'Noto Sans Thai', sans-serif; box-shadow: 0 10px 40px rgba(0,0,0,0.2); font-size: 15px; }
+
+/* ── FOOTER ── */
+footer { background: var(--navy); color: white; padding: 64px 80px 40px; }
+.footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 36px; }
+.f-brand { }
+.f-logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: white; display: block; margin-bottom: 16px; }
+.f-logo em { color: var(--red); font-style: normal; }
+.f-about { font-size: 13.5px; color: rgba(255,255,255,0.55); line-height: 1.75; margin-bottom: 24px; font-family: 'Noto Sans Thai', sans-serif; }
+.socials { display: flex; gap: 10px; }
+.soc { width: 38px; height: 38px; background: rgba(255,255,255,0.08); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; text-decoration: none; transition: background 0.2s; }
+.soc:hover { background: var(--red); }
+.f-col h4 { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 18px; font-family: 'Inter', sans-serif; }
+.f-col ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+.f-col ul li a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 13.5px; font-family: 'Noto Sans Thai', sans-serif; transition: color 0.2s; }
+.f-col ul li a:hover { color: white; }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; }
+.footer-bottom p { font-size: 12.5px; color: rgba(255,255,255,0.35); font-family: 'Noto Sans Thai', sans-serif; }
+
+/* ── SCROLL-TO-TOP ── */
+#toTop { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; background: var(--red); color: white; border: none; border-radius: 50%; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(232,54,42,0.4); opacity: 0; pointer-events: none; transition: all 0.3s; z-index: 300; }
+#toTop.show { opacity: 1; pointer-events: auto; }
+#toTop:hover { transform: translateY(-3px); }
+
+/* ── ANIMATIONS ── */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Hair<em>ot</em><span class="logo-sub">ร้านอาหารญี่ปุ่น</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#gallery">แกลเลอรี่</a></li>
+    <li><a href="#reviews">รีวิว</a></li>
+    <li><a href="#reservation" class="nav-cta">จองโต๊ะ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span class="hero-tag-dot"></span>เปิดทุกวัน 11:00 – 22:00 น.</div>
+    <h1 class="hero-title">
+      ประสบการณ์<br>
+      <em>ญี่ปุ่นแท้</em><br>
+      ใจกลางเมือง
+    </h1>
+    <p class="hero-sub">
+      ลิ้มรสอาหารญี่ปุ่นต้นตำรับสไตล์โมเดิร์น<br>
+      วัตถุดิบสดใหม่ทุกวัน บรรยากาศสว่างสดใส<br>
+      เหมาะสำหรับทุกโอกาสพิเศษ
+    </p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-red">ดูเมนูทั้งหมด</a>
+      <a href="#reservation" class="btn-border">จองโต๊ะ</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num" data-count="50">50+</span>
+        <span class="stat-lbl">เมนูพรีเมียม</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9</span>
+        <span class="stat-lbl">คะแนนรีวิว</span>
+      </div>
+      <div>
+        <span class="stat-num">10K+</span>
+        <span class="stat-lbl">ลูกค้าประจำ</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://picsum.photos/seed/japanese-dining-bright/800/920" alt="Hairot Restaurant interior">
+    <div class="hero-badge">
+      <div class="badge-icon">⭐</div>
+      <div class="badge-txt">
+        <strong>Best Japanese 2024</strong>
+        <span>รางวัลร้านอาหารยอดเยี่ยม</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="m-item">ซูชิสดใหม่ทุกวัน<span class="m-dot"></span></span>
+    <span class="m-item">Authentic Japanese Cuisine<span class="m-dot"></span></span>
+    <span class="m-item">ราเมนต้นตำรับ<span class="m-dot"></span></span>
+    <span class="m-item">Premium Quality Guaranteed<span class="m-dot"></span></span>
+    <span class="m-item">เทมปุระกรอบทอง<span class="m-dot"></span></span>
+    <span class="m-item">Free Miso Soup for Every Order<span class="m-dot"></span></span>
+    <span class="m-item">โอมากาเสะพิเศษ<span class="m-dot"></span></span>
+    <span class="m-item">Modern Japanese Style<span class="m-dot"></span></span>
+    <span class="m-item">ซูชิสดใหม่ทุกวัน<span class="m-dot"></span></span>
+    <span class="m-item">Authentic Japanese Cuisine<span class="m-dot"></span></span>
+    <span class="m-item">ราเมนต้นตำรับ<span class="m-dot"></span></span>
+    <span class="m-item">Premium Quality Guaranteed<span class="m-dot"></span></span>
+    <span class="m-item">เทมปุระกรอบทอง<span class="m-dot"></span></span>
+    <span class="m-item">Free Miso Soup for Every Order<span class="m-dot"></span></span>
+    <span class="m-item">โอมากาเสะพิเศษ<span class="m-dot"></span></span>
+    <span class="m-item">Modern Japanese Style<span class="m-dot"></span></span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+  <div class="feat">
+    <span class="feat-icon">🎣</span>
+    <div class="feat-title">วัตถุดิบสดจากญี่ปุ่น</div>
+    <div class="feat-desc">นำเข้าโดยตรงทุกสัปดาห์ รับประกันความสดใหม่ทุกจาน</div>
+  </div>
+  <div class="feat">
+    <span class="feat-icon">👨‍🍳</span>
+    <div class="feat-title">เชฟผู้เชี่ยวชาญ</div>
+    <div class="feat-desc">เชฟชาวญี่ปุ่นประสบการณ์กว่า 20 ปีในครัวระดับพรีเมียม</div>
+  </div>
+  <div class="feat">
+    <span class="feat-icon">🌿</span>
+    <div class="feat-title">ปรุงสดทุกจาน</div>
+    <div class="feat-desc">ไม่ใช้วัตถุกันเสีย ทำสดใหม่เมื่อสั่งทุกครั้ง</div>
+  </div>
+  <div class="feat">
+    <span class="feat-icon">🏮</span>
+    <div class="feat-title">บรรยากาศพรีเมียม</div>
+    <div class="feat-desc">ตกแต่งสไตล์โมเดิร์นญี่ปุ่น สว่าง โปร่ง สบายตา</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-imgs">
+    <img class="about-main reveal" src="https://picsum.photos/seed/japanese-chef-cooking/580/440" alt="เชฟ Hairot">
+    <img class="about-accent reveal" src="https://picsum.photos/seed/sushi-premium-plate/380/290" alt="จานซูชิพรีเมียม">
+    <div class="about-badge">
+      <span class="since">SINCE</span>
+      <span class="yr">2015</span>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <span class="label">เรื่องราวของเรา</span>
+    <h2 class="sec-title">ความหลงใหล<br>ในรสชาติแท้</h2>
+    <p class="sec-body">Hairot เกิดจากความฝันของเชฟที่ต้องการนำรสชาติญี่ปุ่นแท้ๆ มาสู่ใจกลางกรุงเทพฯ เราเชื่อว่าอาหารที่ดีต้องมาจากวัตถุดิบที่ดีที่สุด</p>
+    <p class="sec-body">ทุกจานถูกสร้างสรรค์ด้วยความใส่ใจ ผสมผสานเทคนิคดั้งเดิมกับสไตล์โมเดิร์น เพื่อประสบการณ์ที่ไม่เหมือนใคร</p>
+    <div class="highlight-grid">
+      <div class="hl"><strong>🎯 มาตรฐานสูง</strong><span>ผ่านการรับรอง HACCP และ ISO 22000</span></div>
+      <div class="hl"><strong>🌊 สดจากทะเล</strong><span>ปลาสดนำเข้าทุกสัปดาห์โดยตรง</span></div>
+      <div class="hl"><strong>🏆 รางวัลชนะเลิศ</strong><span>Best Japanese Restaurant 3 ปีซ้อน</span></div>
+      <div class="hl"><strong>💚 Halal Friendly</strong><span>มีตัวเลือกเมนูสำหรับมุสลิม</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-sec" id="menu">
+  <div class="menu-head">
+    <div>
+      <span class="label">เมนูแนะนำ</span>
+      <h2 class="sec-title">จานเด็ดที่ต้องลอง</h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab on" data-cat="all">ทั้งหมด</button>
+      <button class="tab" data-cat="sushi">ซูชิ</button>
+      <button class="tab" data-cat="ramen">ราเมน</button>
+      <button class="tab" data-cat="set">เซ็ต</button>
+    </div>
+  </div>
+  <div class="menu-grid">
+    <div class="card feat reveal">
+      <img class="c-img" src="https://picsum.photos/seed/omakase-sushi-set/600/380" alt="Omakase">
+      <div class="c-body">
+        <div class="c-cat">⭐ Signature</div>
+        <h3 class="c-name">Hairot Omakase Set</h3>
+        <p class="c-desc">โอมากาเสะพิเศษ 12 คำ คัดสรรวัตถุดิบชั้นเลิศนำเข้าจากญี่ปุ่น เสิร์ฟพร้อมซุปมิโซะและของหวานมัทฉะ</p>
+        <div class="c-foot">
+          <div class="c-price">฿1,290 <small>/ท่าน</small></div>
+          <button class="add-btn" aria-label="เพิ่ม">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <img class="c-img" src="https://picsum.photos/seed/tonkotsu-ramen-bowl/380/200" alt="Tonkotsu Ramen">
+      <div class="c-body">
+        <div class="c-cat">🍜 Ramen</div>
+        <h3 class="c-name">Tonkotsu Ramen</h3>
+        <p class="c-desc">น้ำซุปกระดูกหมูต้ม 18 ชั่วโมง</p>
+        <div class="c-foot">
+          <div class="c-price">฿280</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <img class="c-img" src="https://picsum.photos/seed/salmon-sashimi-fresh/380/200" alt="Salmon Sashimi">
+      <div class="c-body">
+        <div class="c-cat">🐟 Sashimi</div>
+        <h3 class="c-name">Salmon Sashimi</h3>
+        <p class="c-desc">แซลมอนสดหั่นหนา 8 ชิ้น</p>
+        <div class="c-foot">
+          <div class="c-price">฿320</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <img class="c-img" src="https://picsum.photos/seed/shrimp-tempura/380/200" alt="Ebi Tempura">
+      <div class="c-body">
+        <div class="c-cat">🍤 Tempura</div>
+        <h3 class="c-name">Ebi Tempura</h3>
+        <p class="c-desc">กุ้งใหญ่ทอดกรอบทอง 5 ตัว</p>
+        <div class="c-foot">
+          <div class="c-price">฿260</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="card reveal">
+      <img class="c-img" src="https://picsum.photos/seed/pan-fried-gyoza/380/200" alt="Gyoza">
+      <div class="c-body">
+        <div class="c-cat">🥟 Gyoza</div>
+        <h3 class="c-name">Pan-fried Gyoza</h3>
+        <p class="c-desc">เกี๊ยวซ่าทอดกรอบ 6 ชิ้น</p>
+        <div class="c-foot">
+          <div class="c-price">฿180</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exp">
+  <img class="exp-bg" src="https://picsum.photos/seed/bright-japanese-restaurant-interior/1400/580" alt="บรรยากาศร้าน Hairot">
+  <div class="exp-overlay">
+    <div class="exp-content">
+      <span class="label">บรรยากาศร้าน</span>
+      <h2 class="sec-title">มากกว่าแค่<br>อาหาร</h2>
+      <p class="sec-body">พื้นที่รับประทานอาหารที่ออกแบบเพื่อความสุขของทุกคน ไม่ว่าจะมาคนเดียว คู่รัก หรือครอบครัวใหญ่</p>
+      <div class="exp-cards">
+        <div class="ec"><div class="ec-icon">🪑</div><h4>120 ที่นั่ง</h4><p>รองรับกลุ่มใหญ่ได้</p></div>
+        <div class="ec"><div class="ec-icon">🎵</div><h4>ดนตรีสด</h4><p>ทุกวันศุกร์–เสาร์</p></div>
+        <div class="ec"><div class="ec-icon">🅿️</div><h4>ที่จอดรถฟรี</h4><p>สำหรับลูกค้า 200 คัน</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-head">
+    <div>
+      <span class="label">แกลเลอรี่</span>
+      <h2 class="sec-title">ภาพบรรยากาศ</h2>
+    </div>
+    <a href="#" class="view-all">ดูทั้งหมด →</a>
+  </div>
+  <div class="gal-grid">
+    <img class="gal-img reveal" src="https://picsum.photos/seed/sushi-rolls-colorful/280/380" alt="">
+    <img class="gal-img reveal" src="https://picsum.photos/seed/japanese-food-bowl/280/380" alt="">
+    <img class="gal-img reveal" src="https://picsum.photos/seed/miso-ramen-steam/280/380" alt="">
+    <img class="gal-img reveal" src="https://picsum.photos/seed/japanese-wagyu/280/380" alt="">
+    <img class="gal-img reveal" src="https://picsum.photos/seed/matcha-green-tea-dessert/280/380" alt="">
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <span class="label">รีวิวจากลูกค้า</span>
+  <h2 class="sec-title">เสียงจากหัวใจ</h2>
+  <div class="rev-grid">
+    <div class="rev-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"อาหารอร่อยมาก วัตถุดิบสดจริงๆ ซูชิละลายในปาก บรรยากาศร้านสวยมาก บริการดีเยี่ยม จะกลับมาอีกแน่นอน!"</p>
+      <div class="reviewer">
+        <img class="rav" src="https://picsum.photos/seed/thai-woman-reviewer/42/42" alt="">
+        <div><div class="r-name">สมหญิง ใจดี</div><div class="r-meta">ลูกค้าประจำ • กรุงเทพฯ</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"Best Japanese restaurant I've ever tried in Bangkok! The omakase was absolutely stunning — every piece was perfect craftsmanship. Highly recommend!"</p>
+      <div class="reviewer">
+        <img class="rav" src="https://picsum.photos/seed/tourist-man-uk/42/42" alt="">
+        <div><div class="r-name">James Wilson</div><div class="r-meta">Tourist • London, UK</div></div>
+      </div>
+    </div>
+    <div class="rev-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="rev-text">"ราเมนอร่อยสุดๆ น้ำซุปเข้มข้น เนื้อหมูนุ่มมาก เส้นกำลังดี ใครมาต้องสั่ง Tonkotsu ห้ามพลาดเด็ดขาด!"</p>
+      <div class="reviewer">
+        <img class="rav" src="https://picsum.photos/seed/thai-foodblogger/42/42" alt="">
+        <div><div class="r-name">ธนชัย มีสุข</div><div class="r-meta">Food Blogger • เชียงใหม่</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="reservation" id="reservation">
+  <div class="res-card reveal">
+    <h3 class="res-card-title">จองโต๊ะล่วงหน้า</h3>
+    <div class="f-row">
+      <div class="fg"><label>ชื่อ-นามสกุล</label><input type="text" placeholder="กรอกชื่อของคุณ"></div>
+      <div class="fg"><label>เบอร์โทรศัพท์</label><input type="tel" placeholder="08x-xxx-xxxx"></div>
+    </div>
+    <div class="f-row">
+      <div class="fg"><label>วันที่</label><input type="date"></div>
+      <div class="fg"><label>เวลา</label>
+        <select>
+          <option>11:00 น.</option><option>12:00 น.</option><option>13:00 น.</option>
+          <option>18:00 น.</option><option>19:00 น.</option><option>20:00 น.</option>
+        </select>
+      </div>
+    </div>
+    <div class="fg"><label>จำนวนผู้ใหญ่</label>
+      <select>
+        <option>1 ท่าน</option><option>2 ท่าน</option><option>3–4 ท่าน</option>
+        <option>5–8 ท่าน</option><option>มากกว่า 8 ท่าน</option>
+      </select>
+    </div>
+    <button class="btn-book" id="bookBtn">ยืนยันการจอง</button>
+  </div>
+  <div class="res-info reveal">
+    <div>
+      <span class="label">ข้อมูลร้าน</span>
+      <h2 class="sec-title">มาเยี่ยมเราได้<br>ทุกวัน</h2>
+    </div>
+    <div class="ri">
+      <div class="ri-icon">📍</div>
+      <div class="ri-txt"><strong>ที่อยู่</strong><span>123 ถนนสีลม แขวงสีลม เขตบางรัก<br>กรุงเทพมหานคร 10500</span></div>
+    </div>
+    <div class="ri">
+      <div class="ri-icon">🕐</div>
+      <div class="ri-txt"><strong>เวลาเปิดทำการ</strong><span>จันทร์–ศุกร์: 11:00 – 22:00 น.<br>เสาร์–อาทิตย์: 10:00 – 23:00 น.</span></div>
+    </div>
+    <div class="ri">
+      <div class="ri-icon">📞</div>
+      <div class="ri-txt"><strong>ติดต่อ</strong><span>02-234-5678<br>LINE: @hairot.restaurant</span></div>
+    </div>
+    <div class="ri">
+      <div class="ri-icon">🚇</div>
+      <div class="ri-txt"><strong>เดินทาง</strong><span>BTS สีลม ทางออก 2 — เดิน 5 นาที<br>MRT สีลม ทางออก 1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP BAR -->
+<div class="map-bar">
+  <img src="https://picsum.photos/seed/bangkok-city-aerial/1400/280" alt="แผนที่">
+  <div class="map-bar-ov">
+    <div class="map-pin-lbl">📍 Hairot Japanese Restaurant — ถนนสีลม กรุงเทพฯ</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="f-brand">
+      <span class="f-logo">Hair<em>ot</em></span>
+      <p class="f-about">ร้านอาหารญี่ปุ่นสไตล์โมเดิร์น นำรสชาติแท้จากแผ่นดินอาทิตย์อุทัยมาสู่ใจกลางกรุงเทพฯ</p>
+      <div class="socials">
+        <a href="#" class="soc">📘</a>
+        <a href="#" class="soc">📸</a>
+        <a href="#" class="soc">🎵</a>
+        <a href="#" class="soc">▶</a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>เมนู</h4>
+      <ul>
+        <li><a href="#">ซูชิ & ซาชิมิ</a></li>
+        <li><a href="#">ราเมน & อุด้ง</a></li>
+        <li><a href="#">เทมปุระ</a></li>
+        <li><a href="#">เซ็ตมื้อกลางวัน</a></li>
+        <li><a href="#">โอมากาเสะ</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>ข้อมูล</h4>
+      <ul>
+        <li><a href="#">เกี่ยวกับเรา</a></li>
+        <li><a href="#">ทีมเชฟ</a></li>
+        <li><a href="#">รางวัล</a></li>
+        <li><a href="#">ข่าวสาร</a></li>
+      </ul>
+    </div>
+    <div class="f-col">
+      <h4>บริการ</h4>
+      <ul>
+        <li><a href="#">จัดเลี้ยงพิเศษ</a></li>
+        <li><a href="#">ห้องส่วนตัว VIP</a></li>
+        <li><a href="#">คอร์สทำอาหาร</a></li>
+        <li><a href="#">บัตรของขวัญ</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Hairot Japanese Restaurant. All rights reserved.</p>
+    <p>ออกแบบด้วยความรัก สำหรับคนรักอาหารญี่ปุ่น</p>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="toTop" aria-label="เลื่อนขึ้น">↑</button>
+
+<script>
+(function () {
+  // Navbar shadow on scroll
+  const nav = document.getElementById('nav');
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function () {
+    const y = window.scrollY;
+    nav.style.boxShadow = y > 60 ? '0 4px 24px rgba(0,0,0,0.08)' : 'none';
+    if (y > 400) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // Menu tabs (UI only)
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('on'); });
+      t.classList.add('on');
+    });
+  });
+
+  // Reservation button feedback
+  document.getElementById('bookBtn').addEventListener('click', function () {
+    this.textContent = '✓ รับการจองแล้ว! ขอบคุณค่ะ';
+    this.style.background = '#22c55e';
+    this.disabled = true;
+  });
+
+  // Add-to-cart micro interaction
+  document.querySelectorAll('.add-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const orig = this.textContent;
+      this.textContent = '✓';
+      this.style.background = '#22c55e';
+      const b = this;
+      setTimeout(function () { b.textContent = orig; b.style.background = ''; }, 1200);
+    });
+  });
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const ro = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { ro.observe(el); });
+
+  // Feature cards scroll-in (not .reveal)
+  document.querySelectorAll('.feat, .rev-card, .ec').forEach(function (el) {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    const obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    obs.observe(el);
+  });
+})();
+</script>
+</body>
+</html>

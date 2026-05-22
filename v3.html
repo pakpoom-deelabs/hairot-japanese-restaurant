@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hairot Japanese Restaurant — ร้านอาหารญี่ปุ่น</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Noto+Sans+Thai:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --saffron: #F5A623;
+    --coral: #E8503A;
+    --teal: #0D7377;
+    --teal-light: #14A3A8;
+    --cream: #FFF8F0;
+    --ink: #1A1A2E;
+    --mid: #5A5A72;
+    --white: #FFFFFF;
+    --gold: #D4A017;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Grotesk', 'Noto Sans Thai', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(255,248,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--saffron);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 42px; height: 42px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .nav-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+
+  .nav-logo-text strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-logo-text span {
+    font-size: 10px;
+    color: var(--teal);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--mid);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--coral); }
+
+  .nav-cta {
+    background: var(--coral) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--teal) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    background: var(--teal);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 6% 80px 7%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '日';
+    position: absolute;
+    top: -20px; right: -30px;
+    font-size: 280px;
+    color: rgba(255,255,255,0.05);
+    font-family: serif;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+
+  .hero-badge::before {
+    content: '★';
+    font-size: 10px;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 82px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.05;
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-subtitle-th {
+    font-size: 18px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 24px;
+    font-family: 'Noto Sans Thai', sans-serif;
+    font-weight: 300;
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 44px;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,166,35,0.5);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid rgba(255,255,255,0.4);
+    color: white;
+    padding: 16px 32px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 36px;
+    margin-top: 52px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--saffron);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-top: 4px;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-right-overlay {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    padding: 40px;
+    background: linear-gradient(to top, rgba(10,60,60,0.85) 0%, transparent 100%);
+  }
+
+  .hero-float-card {
+    position: absolute;
+    top: 40px; left: -20px;
+    background: white;
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    animation: floatCard 4s ease-in-out infinite;
+  }
+
+  @keyframes floatCard {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float-icon {
+    width: 44px; height: 44px;
+    background: var(--cream);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .float-info strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .float-info span {
+    font-size: 11px;
+    color: var(--mid);
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  /* ─── MARQUEE STRIP ─── */
+  .marquee-strip {
+    background: var(--saffron);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-inner {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+  }
+
+  .marquee-inner span {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 0 30px;
+  }
+
+  .marquee-inner span::before { content: '✦  '; }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── PHILOSOPHY ─── */
+  .philosophy {
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 24px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 32px; height: 2px;
+    background: var(--teal);
+  }
+
+  .section-title-large {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .section-title-large em {
+    font-style: italic;
+    color: var(--coral);
+  }
+
+  .philo-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(13,115,119,0.08);
+    line-height: 1;
+    margin-bottom: -30px;
+  }
+
+  .philo-right {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .philo-card {
+    padding: 32px;
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .philo-card:nth-child(1) { background: var(--teal); color: white; }
+  .philo-card:nth-child(2) { background: var(--cream); border: 2px solid rgba(245,166,35,0.3); }
+  .philo-card:nth-child(3) { background: var(--cream); border: 2px solid rgba(245,166,35,0.3); }
+  .philo-card:nth-child(4) { background: var(--coral); color: white; }
+
+  .philo-card-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .philo-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .philo-card:nth-child(1) h3,
+  .philo-card:nth-child(4) h3 { color: white; }
+
+  .philo-card:nth-child(2) h3,
+  .philo-card:nth-child(3) h3 { color: var(--ink); }
+
+  .philo-card p {
+    font-size: 13px;
+    line-height: 1.7;
+    font-family: 'Noto Sans Thai', sans-serif;
+    opacity: 0.85;
+  }
+
+  /* ─── FEATURED DISHES ─── */
+  .featured {
+    padding: 0 5% 100px;
+  }
+
+  .featured-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 48px;
+  }
+
+  .featured-header .btn-link {
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 2px;
+    transition: gap 0.2s;
+  }
+
+  .featured-header .btn-link:hover { gap: 14px; }
+
+  .dishes-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+
+  .dish-card {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+
+  .dish-card:hover { transform: scale(1.02); }
+
+  .dish-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .dish-card.large { grid-row: span 2; }
+  .dish-card.large img { height: 100%; min-height: 500px; }
+  .dish-card:not(.large) img { height: 230px; }
+
+  .dish-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,26,46,0.85) 0%, rgba(26,26,46,0) 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+  }
+
+  .dish-tag {
+    display: inline-block;
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+
+  .dish-tag.popular { background: var(--coral); color: white; }
+
+  .dish-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .dish-card.large .dish-name { font-size: 28px; }
+
+  .dish-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Noto Sans Thai', sans-serif;
+    line-height: 1.5;
+  }
+
+  .dish-price {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .dish-price strong {
+    font-size: 18px;
+    color: var(--saffron);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .dish-price-add {
+    width: 32px; height: 32px;
+    background: var(--saffron);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .dish-price-add:hover { background: white; }
+
+  /* ─── MENU CATEGORIES ─── */
+  .menu-section {
+    background: var(--ink);
+    padding: 100px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-section::before {
+    content: 'MENU';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .menu-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .menu-header .section-label {
+    justify-content: center;
+    color: var(--saffron);
+  }
+
+  .menu-header .section-label::before { background: var(--saffron); }
+
+  .menu-header .section-title-large { color: white; }
+
+  .menu-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .menu-tab {
+    padding: 10px 24px;
+    border-radius: 100px;
+    border: 2px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .menu-tab.active,
+  .menu-tab:hover {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--ink);
+  }
+
+  .menu-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .menu-item {
+    background: rgba(255,255,255,0.04);
+    padding: 28px 32px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: background 0.2s;
+    border-radius: 4px;
+    margin: 1px;
+  }
+
+  .menu-item:hover { background: rgba(255,255,255,0.08); }
+
+  .menu-item-img {
+    width: 72px; height: 72px;
+    border-radius: 12px;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .menu-item-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .menu-item-info { flex: 1; }
+
+  .menu-item-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .menu-item-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    font-family: 'Noto Sans Thai', sans-serif;
+    line-height: 1.5;
+  }
+
+  .menu-item-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--saffron);
+    white-space: nowrap;
+  }
+
+  /* ─── EXPERIENCE SPLIT ─── */
+  .experience {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 600px;
+  }
+
+  .exp-visual {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .exp-visual img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .exp-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(13,115,119,0.4);
+  }
+
+  .exp-visual-text {
+    position: absolute;
+    bottom: 40px; left: 40px; right: 40px;
+  }
+
+  .exp-visual-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: white;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .exp-visual-text p {
+    color: rgba(255,255,255,0.8);
+    font-size: 14px;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .exp-content {
+    background: var(--coral);
+    padding: 80px 7%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+  }
+
+  .exp-content .section-label {
+    color: rgba(255,255,255,0.8);
+  }
+
+  .exp-content .section-label::before { background: rgba(255,255,255,0.8); }
+
+  .exp-content .section-title-large {
+    color: white;
+    margin-bottom: 32px;
+  }
+
+  .exp-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .exp-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .exp-list-icon {
+    width: 40px; height: 40px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .exp-list-text strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .exp-list-text span {
+    font-size: 13px;
+    opacity: 0.8;
+    font-family: 'Noto Sans Thai', sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ─── GALLERY ─── */
+  .gallery {
+    padding: 100px 5%;
+  }
+
+  .gallery-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .gallery-header .section-label { justify-content: center; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 12px;
+  }
+
+  .gallery-item {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+
+  .gallery-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .gallery-item:hover img { transform: scale(1.07); }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials {
+    background: var(--cream);
+    padding: 100px 5%;
+    position: relative;
+  }
+
+  .testimonials::before {
+    content: '"';
+    position: absolute;
+    top: 20px; left: 4%;
+    font-family: 'Playfair Display', serif;
+    font-size: 200px;
+    color: rgba(245,166,35,0.15);
+    line-height: 1;
+  }
+
+  .testimonials-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .testimonials-header .section-label { justify-content: center; }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .review-card {
+    background: white;
+    border-radius: 20px;
+    padding: 36px;
+    position: relative;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.06);
+    border-top: 4px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .review-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 50px rgba(0,0,0,0.1);
+  }
+
+  .review-card:nth-child(1) { border-top-color: var(--teal); }
+  .review-card:nth-child(2) { border-top-color: var(--saffron); }
+  .review-card:nth-child(3) { border-top-color: var(--coral); }
+
+  .review-stars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    font-size: 14px;
+  }
+
+  .star { color: var(--saffron); }
+
+  .review-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+    font-family: 'Noto Sans Thai', sans-serif;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .reviewer-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--cream);
+  }
+
+  .reviewer-avatar img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .reviewer-name {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+  }
+
+  .reviewer-from {
+    font-size: 11px;
+    color: var(--mid);
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  /* ─── INFO BAR ─── */
+  .info-bar {
+    background: var(--teal);
+    padding: 60px 5%;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+  }
+
+  .info-item {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .info-icon {
+    width: 56px; height: 56px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+
+  .info-item strong {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .info-item span {
+    font-size: 13px;
+    opacity: 0.75;
+    font-family: 'Noto Sans Thai', sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ─── CTA SECTION ─── */
+  .cta-section {
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: center;
+    background: white;
+  }
+
+  .cta-left {
+    padding-right: 80px;
+  }
+
+  .cta-left .section-title-large { margin-bottom: 20px; }
+
+  .cta-left p {
+    font-size: 15px;
+    color: var(--mid);
+    font-family: 'Noto Sans Thai', sans-serif;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #E8E8F0;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus { border-color: var(--teal); }
+
+  .form-group input::placeholder { color: #B0B0C0; }
+
+  .btn-submit {
+    background: var(--teal);
+    color: white;
+    border: none;
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    width: 100%;
+  }
+
+  .btn-submit:hover {
+    background: var(--ink);
+    transform: translateY(-2px);
+  }
+
+  .cta-right {
+    position: relative;
+    height: 520px;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .cta-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  .cta-right-badge {
+    position: absolute;
+    top: 32px; right: 32px;
+    background: var(--saffron);
+    color: var(--ink);
+    padding: 20px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(245,166,35,0.4);
+  }
+
+  .cta-right-badge strong {
+    display: block;
+    font-size: 28px;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .cta-right-badge span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    padding: 80px 5% 40px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+    padding-bottom: 60px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    font-family: 'Noto Sans Thai', sans-serif;
+    margin: 16px 0 24px;
+    max-width: 300px;
+  }
+
+  .footer-social {
+    display: flex;
+    gap: 10px;
+  }
+
+  .social-btn {
+    width: 38px; height: 38px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .social-btn:hover { background: var(--saffron); color: var(--ink); }
+
+  .footer-col h4 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    margin-bottom: 20px;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  .footer-col ul li a:hover { color: var(--saffron); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.5;
+    font-family: 'Noto Sans Thai', sans-serif;
+  }
+
+  /* ─── ANIMATIONS ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 400px; }
+    .hero-float-card { display: none; }
+    .philosophy { grid-template-columns: 1fr; gap: 40px; }
+    .dishes-grid { grid-template-columns: 1fr 1fr; }
+    .dish-card.large { grid-row: span 1; }
+    .dish-card.large img { min-height: 280px; }
+    .menu-items { grid-template-columns: 1fr 1fr; }
+    .experience { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 200px); }
+    .gallery-item.wide { grid-column: span 1; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .info-bar { grid-template-columns: 1fr 1fr; }
+    .cta-section { grid-template-columns: 1fr; }
+    .cta-left { padding-right: 0; margin-bottom: 40px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+  }
+
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .philo-right { grid-template-columns: 1fr; }
+    .dishes-grid { grid-template-columns: 1fr; }
+    .menu-items { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .info-bar { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .footer-top { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">H</div>
+    <div class="nav-logo-text">
+      <strong>Hairot</strong>
+      <span>Japanese Restaurant</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#menu">เมนู</a></li>
+    <li><a href="#experience">บรรยากาศ</a></li>
+    <li><a href="#gallery">แกลเลอรี่</a></li>
+    <li><a href="#reserve" class="nav-cta">จองโต๊ะ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <span class="hero-badge">Authentic Japanese Cuisine</span>
+    <h1 class="hero-title">ความ<em>อร่อย</em><br>ระดับ<br>ญี่ปุ่นแท้</h1>
+    <p class="hero-subtitle-th">Hairot Japanese Restaurant</p>
+    <p class="hero-desc">สัมผัสรสชาติอาหารญี่ปุ่นแท้ที่ถ่ายทอดผ่านวัตถุดิบคุณภาพสูง ด้วยบรรยากาศทันสมัย สว่าง และอบอุ่น ในแบบที่คุณจะหลงรัก</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">ดูเมนู →</a>
+      <a href="#reserve" class="btn-outline">จองโต๊ะ</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">50+</div>
+        <div class="stat-label">เมนูพิเศษ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9</div>
+        <div class="stat-label">คะแนนรีวิว</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">ปีประสบการณ์</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://picsum.photos/seed/sushi-restaurant-bright/900/800" alt="Hairot Japanese Restaurant">
+    <div class="hero-float-card">
+      <div class="float-icon">🍣</div>
+      <div class="float-info">
+        <strong>Chef's Special Today</strong>
+        <span>Omakase Set ฿1,290</span>
+      </div>
+    </div>
+    <div class="hero-right-overlay">
+      <span class="hero-tag">เปิดทุกวัน 11:00 – 22:00 น.</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-inner">
+    <span>Sushi</span><span>Ramen</span><span>Tempura</span><span>Wagyu</span>
+    <span>Omakase</span><span>Sake</span><span>Udon</span><span>Yakitori</span>
+    <span>Sashimi</span><span>Teriyaki</span><span>Miso Soup</span><span>Karaage</span>
+    <span>Sushi</span><span>Ramen</span><span>Tempura</span><span>Wagyu</span>
+    <span>Omakase</span><span>Sake</span><span>Udon</span><span>Yakitori</span>
+    <span>Sashimi</span><span>Teriyaki</span><span>Miso Soup</span><span>Karaage</span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" id="experience">
+  <div>
+    <div class="section-label">ปรัชญาของเรา</div>
+    <h2 class="section-title-large">ทุก<em>จาน</em><br>คือ<br>งานศิลป์</h2>
+    <div class="philo-number">03</div>
+  </div>
+  <div class="philo-right reveal">
+    <div class="philo-card">
+      <span class="philo-card-icon">🎯</span>
+      <h3>วัตถุดิบสด</h3>
+      <p>คัดสรรวัตถุดิบนำเข้าจากญี่ปุ่นโดยตรง ทุกวัน สดใหม่ คุณภาพระดับพรีเมียม</p>
+    </div>
+    <div class="philo-card">
+      <span class="philo-card-icon">👨‍🍳</span>
+      <h3>เชฟมืออาชีพ</h3>
+      <p>เชฟที่ผ่านการฝึกฝนในญี่ปุ่นกว่า 10 ปี นำเสนอรสชาติแท้จริง</p>
+    </div>
+    <div class="philo-card">
+      <span class="philo-card-icon">✨</span>
+      <h3>บรรยากาศ Modern</h3>
+      <p>ร้านออกแบบสไตล์โมเดิร์นญี่ปุ่น สว่าง สะอาด เหมาะกับทุกโอกาส</p>
+    </div>
+    <div class="philo-card">
+      <span class="philo-card-icon">💝</span>
+      <h3>บริการด้วยใจ</h3>
+      <p>ประสบการณ์การรับประทานอาหารที่อบอุ่น เป็นมิตร ใส่ใจทุกรายละเอียด</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="featured" id="menu">
+  <div class="featured-header reveal">
+    <div>
+      <div class="section-label">เมนูแนะนำ</div>
+      <h2 class="section-title-large">จานเด่น<em>ประจำวัน</em></h2>
+    </div>
+    <a href="#" class="btn-link">ดูเมนูทั้งหมด →</a>
+  </div>
+  <div class="dishes-grid reveal">
+    <div class="dish-card large">
+      <img src="https://picsum.photos/seed/omakase-sushi-platter/700/600" alt="Omakase Set">
+      <div class="dish-overlay">
+        <span class="dish-tag popular">Best Seller</span>
+        <div class="dish-name">Omakase Premium Set</div>
+        <div class="dish-desc">ชุดโอมากาเสะสุดพิเศษ 12 คำ คัดสรรโดยเชฟ</div>
+        <div class="dish-price">
+          <strong>฿1,290</strong>
+          <div class="dish-price-add">+</div>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img src="https://picsum.photos/seed/salmon-sashimi-fresh/500/280" alt="Salmon Sashimi">
+      <div class="dish-overlay">
+        <span class="dish-tag">Signature</span>
+        <div class="dish-name">Salmon Sashimi</div>
+        <div class="dish-desc">แซลมอนสดนำเข้า สไลด์บาง</div>
+        <div class="dish-price">
+          <strong>฿390</strong>
+          <div class="dish-price-add">+</div>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img src="https://picsum.photos/seed/tonkotsu-ramen-rich/500/280" alt="Tonkotsu Ramen">
+      <div class="dish-overlay">
+        <span class="dish-tag">Hot Pick</span>
+        <div class="dish-name">Tonkotsu Ramen</div>
+        <div class="dish-desc">น้ำซุปกระดูกหมูต้มนาน 12 ชม.</div>
+        <div class="dish-price">
+          <strong>฿290</strong>
+          <div class="dish-price-add">+</div>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img src="https://picsum.photos/seed/wagyu-beef-japanese/500/280" alt="Wagyu Yakiniku">
+      <div class="dish-overlay">
+        <span class="dish-tag popular">Premium</span>
+        <div class="dish-name">Wagyu Yakiniku</div>
+        <div class="dish-desc">เนื้อวากิวแท้ ย่างร้อน มาร์บลิ้ง A5</div>
+        <div class="dish-price">
+          <strong>฿890</strong>
+          <div class="dish-price-add">+</div>
+        </div>
+      </div>
+    </div>
+    <div class="dish-card">
+      <img src="https://picsum.photos/seed/tempura-crispy-light/500/280" alt="Ebi Tempura">
+      <div class="dish-overlay">
+        <span class="dish-tag">Classic</span>
+        <div class="dish-name">Ebi Tempura Set</div>
+        <div class="dish-desc">กุ้งทอดเทมปุระ แป้งกรอบบางเบา</div>
+        <div class="dish-price">
+          <strong>฿320</strong>
+          <div class="dish-price-add">+</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SECTION -->
+<section class="menu-section">
+  <div class="menu-header">
+    <div class="section-label">เมนูครบครัน</div>
+    <h2 class="section-title-large" style="color:white;">เลือกได้<em style="color:var(--saffron)">ตามใจ</em></h2>
+  </div>
+  <div class="menu-tabs">
+    <button class="menu-tab active" onclick="filterMenu(this,'all')">ทั้งหมด</button>
+    <button class="menu-tab" onclick="filterMenu(this,'sushi')">ซูชิ & ซาชิมิ</button>
+    <button class="menu-tab" onclick="filterMenu(this,'noodle')">ราเมน & อุด้ง</button>
+    <button class="menu-tab" onclick="filterMenu(this,'grill')">ย่างและทอด</button>
+    <button class="menu-tab" onclick="filterMenu(this,'set')">เซ็ตพิเศษ</button>
+  </div>
+  <div class="menu-items" id="menuItems">
+    <div class="menu-item" data-cat="sushi">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/tuna-sushi-roll/100/100" alt="Tuna Roll">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Tuna Dragon Roll</div>
+        <div class="menu-item-desc">โรลทูน่าสด ซอสสไปซี่</div>
+      </div>
+      <div class="menu-item-price">฿280</div>
+    </div>
+    <div class="menu-item" data-cat="sushi">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/sashimi-mix-colorful/100/100" alt="Sashimi Mix">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Sashimi Moriawase</div>
+        <div class="menu-item-desc">รวมซาชิมิ 5 ชนิด 15 ชิ้น</div>
+      </div>
+      <div class="menu-item-price">฿590</div>
+    </div>
+    <div class="menu-item" data-cat="noodle">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/miso-ramen-bowl/100/100" alt="Miso Ramen">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Miso Ramen</div>
+        <div class="menu-item-desc">ซุปมิโซะเข้มข้น หมูชาชูนุ่ม</div>
+      </div>
+      <div class="menu-item-price">฿260</div>
+    </div>
+    <div class="menu-item" data-cat="noodle">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/udon-tempura-japanese/100/100" alt="Udon">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Kake Udon</div>
+        <div class="menu-item-desc">อุด้งน้ำซุปดาชิกลมกล่อม</div>
+      </div>
+      <div class="menu-item-price">฿220</div>
+    </div>
+    <div class="menu-item" data-cat="grill">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/yakitori-chicken-skewer/100/100" alt="Yakitori">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Yakitori Set</div>
+        <div class="menu-item-desc">ไก่ย่างไม้เสียบ ซอสเทริยากิ</div>
+      </div>
+      <div class="menu-item-price">฿180</div>
+    </div>
+    <div class="menu-item" data-cat="grill">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/karaage-fried-chicken/100/100" alt="Karaage">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Karaage</div>
+        <div class="menu-item-desc">ไก่ทอดสไตล์ญี่ปุ่น กรอบนอกนุ่มใน</div>
+      </div>
+      <div class="menu-item-price">฿160</div>
+    </div>
+    <div class="menu-item" data-cat="set">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/bento-box-japanese/100/100" alt="Bento">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Deluxe Bento Box</div>
+        <div class="menu-item-desc">เบนโตะหรู ครบ 5 หมวด</div>
+      </div>
+      <div class="menu-item-price">฿450</div>
+    </div>
+    <div class="menu-item" data-cat="set">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/japanese-set-meal/100/100" alt="Teishoku">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Teishoku Set</div>
+        <div class="menu-item-desc">เซ็ตข้าวหน้าปลา + ซุปมิโซะ + สลัด</div>
+      </div>
+      <div class="menu-item-price">฿340</div>
+    </div>
+    <div class="menu-item" data-cat="sushi">
+      <div class="menu-item-img">
+        <img src="https://picsum.photos/seed/gunkan-sushi-ikura/100/100" alt="Gunkan">
+      </div>
+      <div class="menu-item-info">
+        <div class="menu-item-name">Ikura Gunkan</div>
+        <div class="menu-item-desc">กุนคังไข่ปลาแซลมอน สดจากฮอกไกโด</div>
+      </div>
+      <div class="menu-item-price">฿220</div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="experience">
+  <div class="exp-visual">
+    <img src="https://picsum.photos/seed/japanese-restaurant-interior/800/600" alt="Hairot interior">
+    <div class="exp-visual-overlay"></div>
+    <div class="exp-visual-text">
+      <h3>บรรยากาศสุดพิเศษ</h3>
+      <p>ออกแบบโดย Interior Designer ชั้นนำ สไตล์ญี่ปุ่นร่วมสมัย</p>
+    </div>
+  </div>
+  <div class="exp-content">
+    <div class="section-label">ประสบการณ์ที่แตกต่าง</div>
+    <h2 class="section-title-large">มากกว่า<em style="color:var(--saffron)">อาหาร</em><br>คือความ<em style="color:rgba(255,255,255,0.9)">ทรงจำ</em></h2>
+    <ul class="exp-list">
+      <li>
+        <div class="exp-list-icon">🌸</div>
+        <div class="exp-list-text">
+          <strong>Seasonal Menu</strong>
+          <span>เมนูตามฤดูกาล ใช้วัตถุดิบสดตามธรรมชาติ เปลี่ยนทุกไตรมาส</span>
+        </div>
+      </li>
+      <li>
+        <div class="exp-list-icon">🍶</div>
+        <div class="exp-list-text">
+          <strong>Sake & Cocktail Bar</strong>
+          <span>สาเกนำเข้าจากญี่ปุ่นกว่า 30 ชนิด และค็อกเทลสไตล์ญี่ปุ่นพิเศษ</span>
+        </div>
+      </li>
+      <li>
+        <div class="exp-list-icon">🎋</div>
+        <div class="exp-list-text">
+          <strong>Private Dining Room</strong>
+          <span>ห้องส่วนตัวสำหรับ 2-20 ท่าน เหมาะสำหรับงานเลี้ยง วันเกิด ธุรกิจ</span>
+        </div>
+      </li>
+      <li>
+        <div class="exp-list-icon">🎓</div>
+        <div class="exp-list-text">
+          <strong>Sushi Making Class</strong>
+          <span>คลาสเรียนทำซูชิกับเชฟมืออาชีพ ทุกวันเสาร์ รอบเช้า 10:00 น.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">แกลเลอรี่</div>
+    <h2 class="section-title-large">ภาพ<em>บรรยากาศ</em><br>ร้านของเรา</h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item wide">
+      <img src="https://picsum.photos/seed/sushi-counter-chef/800/300" alt="Sushi counter">
+    </div>
+    <div class="gallery-item tall">
+      <img src="https://picsum.photos/seed/japanese-dish-artful/400/412" alt="Artful dish">
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/ramen-close-up-steam/400/200" alt="Ramen">
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/restaurant-ambiance-night/400/200" alt="Night ambiance">
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/sashimi-plate-elegant/400/200" alt="Sashimi plate">
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/japanese-interior-modern/400/200" alt="Interior">
+    </div>
+    <div class="gallery-item">
+      <img src="https://picsum.photos/seed/wagyu-grill-closeup/400/200" alt="Wagyu">
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="testimonials-header reveal">
+    <div class="section-label">รีวิวจากลูกค้า</div>
+    <h2 class="section-title-large">เสียงจาก<em>ลูกค้า</em><br>ของเรา</h2>
+  </div>
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Omakase set ที่นี่ดีมากครับ เชฟใส่ใจทุกรายละเอียด วัตถุดิบสดมาก ราคาคุ้มค่าสุดๆ จะกลับมาอีกแน่นอน"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">
+          <img src="https://picsum.photos/seed/thai-man-reviewer/80/80" alt="Reviewer">
+        </div>
+        <div>
+          <div class="reviewer-name">คุณสมชาย ว.</div>
+          <div class="reviewer-from">ลูกค้าประจำ • กรุงเทพฯ</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"Amazing sushi experience! The salmon sashimi was incredibly fresh and the staff were so friendly. Best Japanese restaurant in Bangkok!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">
+          <img src="https://picsum.photos/seed/tourist-woman-review/80/80" alt="Reviewer">
+        </div>
+        <div>
+          <div class="reviewer-name">Sarah M.</div>
+          <div class="reviewer-from">Tourist • Australia</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+      <p class="review-text">"บรรยากาศร้านสวยมาก สะอาด โมเดิร์น อาหารอร่อย พนักงานบริการดี มาทานครอบครัวแล้วทุกคนประทับใจมากเลยค่ะ"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">
+          <img src="https://picsum.photos/seed/thai-woman-family/80/80" alt="Reviewer">
+        </div>
+        <div>
+          <div class="reviewer-name">คุณนิชา ป.</div>
+          <div class="reviewer-from">ครอบครัว • เชียงใหม่</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item">
+    <div class="info-icon">📍</div>
+    <strong>ที่ตั้ง</strong>
+    <span>ชั้น 2 สยามพารากอน<br>ห้อง F2-08</span>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">🕐</div>
+    <strong>เวลาทำการ</strong>
+    <span>ทุกวัน 11:00 – 22:00 น.<br>Last order 21:30 น.</span>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">📞</div>
+    <strong>ติดต่อเรา</strong>
+    <span>02-XXX-XXXX<br>Line: @hairot</span>
+  </div>
+  <div class="info-item">
+    <div class="info-icon">💳</div>
+    <strong>การชำระเงิน</strong>
+    <span>เงินสด บัตรเครดิต<br>QR Code PromptPay</span>
+  </div>
+</div>
+
+<!-- CTA / RESERVATION -->
+<section class="cta-section" id="reserve">
+  <div class="cta-left reveal">
+    <div class="section-label">จองโต๊ะล่วงหน้า</div>
+    <h2 class="section-title-large">จอง<em>วันนี้</em><br>รับส่วนลด<em>พิเศษ</em></h2>
+    <p>จองโต๊ะล่วงหน้าผ่านเว็บไซต์ รับส่วนลด 10% สำหรับออเดอร์แรก และรับเครื่องดื่มต้อนรับฟรีสำหรับทุกที่นั่ง</p>
+    <form class="cta-form" onsubmit="handleReservation(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <input type="text" placeholder="ชื่อ - นามสกุล *" required>
+        </div>
+        <div class="form-group">
+          <input type="tel" placeholder="เบอร์โทรศัพท์ *" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <input type="date" required>
+        </div>
+        <div class="form-group">
+          <select>
+            <option value="">เวลา</option>
+            <option>11:00 น.</option>
+            <option>12:00 น.</option>
+            <option>13:00 น.</option>
+            <option>18:00 น.</option>
+            <option>19:00 น.</option>
+            <option>20:00 น.</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <select>
+          <option value="">จำนวนผู้ร่วมทาน</option>
+          <option>1-2 ท่าน</option>
+          <option>3-4 ท่าน</option>
+          <option>5-6 ท่าน</option>
+          <option>7-10 ท่าน</option>
+          <option>10+ ท่าน (กรุณาโทรติดต่อ)</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-submit">ยืนยันการจอง →</button>
+    </form>
+  </div>
+  <div class="cta-right">
+    <img src="https://picsum.photos/seed/chef-preparing-sushi-artisan/700/520" alt="Chef preparing">
+    <div class="cta-right-badge">
+      <strong>10%</strong>
+      <span>ส่วนลดพิเศษ<br>จองล่วงหน้า</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="width:48px;height:48px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:white;">H</div>
+        <div>
+          <div style="color:white;font-size:18px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">Hairot</div>
+          <div style="font-size:11px;color:var(--teal-light);letter-spacing:1.5px;text-transform:uppercase;">Japanese Restaurant</div>
+        </div>
+      </div>
+      <p>ร้านอาหารญี่ปุ่นสไตล์โมเดิร์น นำเสนอรสชาติแท้จากญี่ปุ่น ด้วยวัตถุดิบคุณภาพสูง บรรยากาศสว่างสะอาด และบริการที่ใส่ใจทุกรายละเอียด</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">f</a>
+        <a href="#" class="social-btn">ig</a>
+        <a href="#" class="social-btn">yt</a>
+        <a href="#" class="social-btn">tt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>เมนู</h4>
+      <ul>
+        <li><a href="#">ซูชิ & ซาชิมิ</a></li>
+        <li><a href="#">ราเมน & อุด้ง</a></li>
+        <li><a href="#">ย่างและทอด</a></li>
+        <li><a href="#">เซ็ตพิเศษ</a></li>
+        <li><a href="#">เครื่องดื่ม</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>เกี่ยวกับเรา</h4>
+      <ul>
+        <li><a href="#">ประวัติร้าน</a></li>
+        <li><a href="#">ทีมเชฟ</a></li>
+        <li><a href="#">รางวัลและการรับรอง</a></li>
+        <li><a href="#">ข่าวสาร</a></li>
+        <li><a href="#">ร่วมงานกับเรา</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>บริการ</h4>
+      <ul>
+        <li><a href="#">จองโต๊ะออนไลน์</a></li>
+        <li><a href="#">ห้องจัดเลี้ยงส่วนตัว</a></li>
+        <li><a href="#">สั่งอาหารกลับบ้าน</a></li>
+        <li><a href="#">Catering Service</a></li>
+        <li><a href="#">Gift Voucher</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Hairot Japanese Restaurant. All rights reserved.</span>
+    <span>นโยบายความเป็นส่วนตัว | เงื่อนไขการใช้งาน</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(btn, cat) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const items = document.querySelectorAll('.menu-item');
+    items.forEach(item => {
+      const show = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = show ? 'flex' : 'none';
+    });
+  }
+
+  // Reservation form
+  function handleReservation(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '✓ รับทราบการจองแล้ว ขอบคุณครับ/ค่ะ';
+    btn.style.background = 'var(--teal)';
+    setTimeout(() => {
+      btn.textContent = 'ยืนยันการจอง →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3500);
+  }
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 50
+      ? '0 4px 30px rgba(0,0,0,0.1)'
+      : 'none';
+  });
+</script>
+</body>
+</html>
